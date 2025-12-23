@@ -8,6 +8,7 @@ const orderRoutes = require('./orderRoutes');
 const cartRoutes = require('./cartRoutes');
 const storeRoutes = require('./storeRoutes');
 const inventoryRoutes = require('./inventoryRoutes');
+const taskRoutes = require('./taskRoutes');
 
 // API Routes
 router.use('/users', userRoutes);
@@ -17,6 +18,7 @@ router.use('/orders', orderRoutes);
 router.use('/cart', cartRoutes);
 router.use('/stores', storeRoutes);
 router.use('/inventory', inventoryRoutes);
+router.use('/tasks', taskRoutes);
 
 // Health check
 router.get('/health', (req, res) => {
