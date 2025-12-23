@@ -25,13 +25,9 @@ function Home() {
           axios.get(`${API_URL}/products`)
         ]);
 
-        // --- BƯỚC DEBUG: Thêm 2 dòng này ---
         console.log("DỮ LIỆU CATEGORY GỐC:", categoryRes.data);
         console.log("DỮ LIỆU PRODUCT GỐC:", productRes.data);
-        // --- Hết DEBUG ---
-
-        // Giả sử dữ liệu trả về là { data: [...] }
-        // (Bạn hãy nhìn vào console.log để biết tên chính xác, có thể là .categories, .products...)
+    
         const categoriesData = categoryRes.data.data || categoryRes.data;
         const productsData = productRes.data.data || productRes.data;
 

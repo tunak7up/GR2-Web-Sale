@@ -111,3 +111,32 @@ exports.deleteUser = async (req, res) => {
     res.status(500).json({ success: false, message: error.message });
   }
 };
+
+exports.changePassword = async (req, res) => {
+  try {
+    const { oldPassword, newPassword } = req.body;
+    const userId = req.params.id;
+
+    const user = await User.findByPk(userId);
+    if (!user) {
+      return res.status(404).json({ success: false, message: 'Người dùng không tồn tại' });
+    }
+
+    // 1. Kiểm tra mật khẩu cũ (MD5)
+    const hashedOldPassword = crypto.createHash('md5').update(oldPassword).digest('hex');
+    if (user.password !== hashedOldPassword) {
+      return res.status(400).json({ success: false, message: 'Mật khẩu cũ không chính xác' });
+    }
+
+    // 2. Hash mật khẩu mới và lưu
+    const hashedNewPassword = crypto.createHash('md5').update(newPassword).digest('hex');
+    await user.update({ 
+      password: hashedNewPassword,
+      updated_at: new Date()
+    });
+
+    res.json({ success: true, message: 'Đổi mật khẩu thành công' });
+  } catch (error) {
+    res.status(500).json({ success: false, message: error.message });
+  }
+};

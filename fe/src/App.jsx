@@ -18,29 +18,31 @@ import CartPage from "./pages/CartPage";
 import CheckoutPage from "./pages/CheckoutPage";
 import PaymentPage from "./pages/PaymentPage";
 import OrderConfirmationPage from "./pages/OrderConfirmationPage";
-import TechTaskPage from './pages/TechTaskPage';
+import TechTaskPage from "./pages/TechTaskPage";
+import OrderManagePage from "./pages/OrderManagePage";
+import LoginPage from "./pages/LoginPage";
+import RegisterPage from "./pages/RegisterPage";
+import AccountPage from './pages/AccountPage';
 
 import "./App.css";
 
-// === MỚI: Tạo Layout cho trang User/Công khai ===
 const UserLayout = () => (
   <>
     <Header />
     <main>
-      <Outlet /> {/* Đây là nơi các trang con (Home, Category...) sẽ render */}
+      <Outlet />
     </main>
     <Footer />
   </>
 );
 
-// === MỚI: Tạo Layout cho trang Admin ===
 const AdminLayout = () => (
   <>
     <AdminHeader />
     <main>
-      <Outlet /> {/* Đây là nơi các trang admin (InventoryPage...) sẽ render */}
+      <Outlet />
     </main>
-    <Footer /> {/* Bạn có thể dùng Footer chung hoặc AdminFooter */}
+    <Footer />
   </>
 );
 
@@ -65,6 +67,9 @@ function App() {
             path="order-confirmation"
             element={<OrderConfirmationPage />}
           />
+          <Route path="login" element={<LoginPage />} />
+          <Route path="register" element={<RegisterPage />} />
+          <Route path="account" element={<AccountPage />} />
         </Route>
 
         {/* === CÁC ROUTE ADMIN (dùng AdminLayout) === */}
@@ -73,6 +78,7 @@ function App() {
           <Route path="inventory" element={<InventoryPage />} />
           <Route path="products/new" element={<AddProductPage />} />
           <Route path="tasks" element={<TechTaskPage />} />
+          <Route path="orders" element={<OrderManagePage />} />
         </Route>
       </Routes>
     </div>

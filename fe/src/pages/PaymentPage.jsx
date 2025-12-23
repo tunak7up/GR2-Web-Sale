@@ -1,6 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { useNavigate, Link } from 'react-router-dom';
-import { useCart } from '../context/CartContext'; // 1. Import hook
+import { useCart } from '../context/CartContext';
+import { useAuth } from '../context/AuthContext';
 import axios from 'axios';
 
 const API_URL = 'http://localhost:3000/api';
@@ -9,7 +10,7 @@ const USER_ID = 1; // Hardcode user_id
 function PaymentPage() {
   const navigate = useNavigate();
   
-  // 2. QUAN TRỌNG: Lấy cart và cartTotal từ Context tại đây
+  const { user } = useAuth();
   const { cart, cartTotal, fetchCart } = useCart(); 
   
   const [paymentMethod, setPaymentMethod] = useState('cod');
@@ -26,6 +27,10 @@ function PaymentPage() {
   }, [navigate]);
 
   const handlePlaceOrder = async () => {
+    if (!user) {
+      alert("Bạn chưa đăng nhập!");
+      return;
+    }
     if (isProcessing) return;
     
     // Kiểm tra an toàn: nếu cart chưa tải xong hoặc không có items
@@ -45,7 +50,7 @@ function PaymentPage() {
       const finalTotal = cartTotal + shippingFee;
 
       const orderPayload = {
-        user_id: USER_ID,
+        user_id: user.id,
         items: cart.items, // 3. Bây giờ biến 'cart' đã được định nghĩa ở trên
         total_price: finalTotal, // Map với total_amount trong Controller
         shipping_fee: shippingFee,
